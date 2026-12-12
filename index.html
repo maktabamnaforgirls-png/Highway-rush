@@ -29,7 +29,7 @@ button:disabled{opacity:.4}
  #touch button{width:65px;height:58px;font-size:24px}
  #nitro{left:auto;right:20px;bottom:85px;transform:none}
  #hint{bottom:5px;font-size:10px}
- #menu .panel{max-height:94vh;padding:12px}
+ #menu .panel{max-heighķt:94vh;padding:12px}
  #menu h1{font-size:25px}
 }</style>
 </head>
@@ -49,7 +49,31 @@ button:disabled{opacity:.4}
   <button class="secondary" id="openGarage">GARAGE & CUSTOMIZE</button>
   <p style="font-size:12px">Steer with ← → / A D or the mobile buttons. Hold NITRO for a speed boost.</p>
  </div>
- <div class="panel" id="garage">
+ 
+<div class="panel" id="maps" style="display:none">
+  <h2>🌍 SELECT YOUR MAP</h2>
+
+  <div class="card">
+    <h3>🏙️ Dubai City</h3>
+    <p>Skyscrapers • Desert Highway</p>
+    <button onclick="selectMap('dubai')">PLAY — FREE</button>
+  </div>
+
+  <div class="card">
+    <h3>🌃 Tokyo Night</h3>
+    <p>Neon Lights • Night Racing</p>
+    <button id="tokyoBuy" onclick="buyMap('tokyo')">UNLOCK — $1000</button>
+  </div>
+
+  <div class="card">
+    <h3>🏔️ Mountain Valley</h3>
+    <p>Mountain Roads • Bridges</p>
+    <button id="mountainBuy" onclick="buyMap('mountain')">UNLOCK — $2000</button>
+  </div>
+
+  <button class="secondary" onclick="backToHome()">BACK</button>
+</div>
+<div class="panel" id="garage">
   <h2>🏁 3D GARAGE</h2><div id="carList"></div>
   <h3>Paint colour</h3><div class="swatches" id="swatches"></div>
   <h3>Body style</h3>
@@ -89,7 +113,7 @@ function tree(x,z,scale=1){
  for(let i=0;i<3;i++){let f=new THREE.Mesh(new THREE.ConeGeometry((1.05-i*.18)*scale,1.8*scale,7),leafMat);f.position.y=(1.8+i*.65)*scale;f.castShadow=true;g.add(f)}
  g.position.set(x,0,z);scene.add(g);return g;
 }
-const trees=[];for(let z=15;z>-280;z-=18){trees.push(tree(-10-(Math.random()*4),z,.8+Math.random()*.5));trees.push(tree(10+Math.random()*4,z,.8+Math.random()*.5))}
+const trees=[];for(let z=15;z>-280;z-=18){trees.push(tree(-10-(..random()*4),z,.8+Math.random()*.5));trees.push(tree(10+Math.random()*4,z,.8+Math.random()*.5))}
 const mountainMat=mat(0x668a87);
 for(let i=0;i<18;i++){let m=new THREE.Mesh(new THREE.ConeGeometry(9+Math.random()*8,15+Math.random()*18,5),mountainMat);m.position.set((i%2?1:-1)*(22+Math.random()*24),5,-90-i*12);scene.add(m)}
  
@@ -160,6 +184,82 @@ function makeCar(color,player=false,style='sport'){
 const carDefs=[{name:'Street Coupe',price:0,color:'#ef343d',speed:1},{name:'Blue Phantom',price:350,color:'#238cff',speed:1.04},{name:'Neon Racer',price:800,color:'#a64dff',speed:1.08},{name:'Golden GT',price:1500,color:'#ffc928',speed:1.13},{name:'Hyper X',price:2800,color:'#e8edf4',speed:1.2}];
 const swatches=['#ef343d','#238cff','#ffc928','#35d07f','#f4f4f4','#111827','#ff7b25','#c34dff','#ff69b4'];
 let money=+(localStorage.hrMoney||0),best=+(localStorage.hrBest||0),owned=JSON.parse(localStorage.hrOwned||'[0]'),selected=+(localStorage.hrSelected||0),paint=localStorage.hrPaint||carDefs[selected].color,design=localStorage.hrDesign||'sport';
+ 
+// MAP UNLOCK AND PURCHASE SYSTEM
+let selectedMap='dubai';
+let unlockedMaps=JSON.parse(localStorage.hrMaps||'["dubai"]');
+
+function updateMapButtons(){
+  const maps=[
+    {id:'tokyo',button:'tokyoBuy',price:1000},
+    {id:'mountain',button:'mountainBuy',price:2000}
+  ];
+
+  maps.forEach(m=>{
+    const b=$(m.button);
+    if(unlockedMaps.includes(m.id)){
+      b.textContent='PLAY — UNLOCKED';
+      b.onclick=()=>selectMap(m.id);
+    }else{
+      b.textContent='UNLOCK — $'+m.price;
+      b.onclick=()=>buyMap(m.id);
+    }
+  });
+}
+
+function showMaps(){
+  $('home').style.display='none';
+  $('garage').style.display='none';
+  $('maps').style.display='block';
+  $('menu').style.display='flex';
+  updateMapButtons();
+  updateHud();
+}
+
+function backToHome(){
+  $('maps').style.display='none';
+  $('home').style.display='block';
+}
+
+function buyMap(id){
+  const price=id==='tokyo'?1000:2000;
+
+  if(unlockedMaps.includes(id)){
+    selectMap(id);
+    return;
+  }
+
+  if(money<price){
+    alert('Not enough money! Earn more by racing.');
+    return;
+  }
+
+  money-=price;
+  unlockedMaps.push(id);
+  localStorage.hrMoney=money;
+  localStorage.hrMaps=JSON.stringify(unlockedMaps);
+
+  updateHud();
+  updateMapButtons();
+  alert('Map unlocked! Enjoy your new map.');
+}
+
+function selectMap(id){
+  if(!unlockedMaps.includes(id)){
+    alert('Unlock this map first!');
+    return;
+  }
+
+  selectedMap=id;
+$('maps').style.display='none';
+$('menu').style.display='none';
+startGame();⁷
+}
+
+window.selectMap=selectMap;
+window.buyMap=buyMap;
+window.backToHome=backToHome;
+
 let player=makeCar(paint,true,design);player.position.set(0,0,5);scene.add(player);
 let traffic=[],distance=0,earned=0,running=false,over=false,steer=0,roadSpeed=24,spawnTimer=0,nitro=false,last=performance.now(),shake=0;
 function save(){localStorage.hrMoney=money;localStorage.hrBest=best;localStorage.hrOwned=JSON.stringify(owned);localStorage.hrSelected=selected;localStorage.hrPaint=paint;localStorage.hrDesign=design}
@@ -176,7 +276,7 @@ function renderGarage(){
  $('swatches').innerHTML=swatches.map(c=>`<button class="swatch" data-color="${c}" style="background:${c}"></button>`).join('');$('swatches').querySelectorAll('button').forEach(b=>b.onclick=()=>{paint=b.dataset.color;save();setCar()});
  document.querySelectorAll('.design').forEach(b=>b.onclick=()=>{design=b.dataset.design;save();setCar()});
 }
-$('start').onclick=startGame;$('openGarage').onclick=showGarage;$('back').onclick=()=>{$('garage').style.display='none';$('home').style.display='block';$('menu').style.display='flex'};
+$('start').onclick=showMaps;$('openGarage').onclick=showGarage;$('back').onclick=()=>{$('garage').style.display='none';$('home').style.display='block';$('menu').style.display='flex'};
 $('left').onpointerdown=()=>steer=-1;$('right').onpointerdown=()=>steer=1;['pointerup','pointercancel','pointerleave'].forEach(e=>{$('left').addEventListener(e,()=>steer=0);$('right').addEventListener(e,()=>steer=0)});
 $('nitro').onpointerdown=()=>nitro=true;['pointerup','pointercancel','pointerleave'].forEach(e=>$('nitro').addEventListener(e,()=>nitro=false));
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')steer=-1;if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')steer=1;if(e.key===' '){nitro=true}});addEventListener('keyup',e=>{if(['ArrowLeft','ArrowRight','a','d','A','D'].includes(e.key))steer=0;if(e.key===' ')nitro=false});
