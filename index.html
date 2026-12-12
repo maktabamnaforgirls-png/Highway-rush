@@ -276,7 +276,7 @@ function renderGarage(){
  $('swatches').innerHTML=swatches.map(c=>`<button class="swatch" data-color="${c}" style="background:${c}"></button>`).join('');$('swatches').querySelectorAll('button').forEach(b=>b.onclick=()=>{paint=b.dataset.color;save();setCar()});
  document.querySelectorAll('.design').forEach(b=>b.onclick=()=>{design=b.dataset.design;save();setCar()});
 }
-$('start').onclick=showMaps;$('openGarage').onclick=showGarage;$('back').onclick=()=>{$('garage').style.display='none';$('home').style.display='block';$('menu').style.display='flex'};
+$('start').onclick=()=>{alert('START BUTTON WORKS');showMaps();};⁷$('openGarage').onclick=showGarage;$('back').onclick=()=>{$('garage').style.display='none';$('home').style.display='block';$('menu').style.display='flex'};
 $('left').onpointerdown=()=>steer=-1;$('right').onpointerdown=()=>steer=1;['pointerup','pointercancel','pointerleave'].forEach(e=>{$('left').addEventListener(e,()=>steer=0);$('right').addEventListener(e,()=>steer=0)});
 $('nitro').onpointerdown=()=>nitro=true;['pointerup','pointercancel','pointerleave'].forEach(e=>$('nitro').addEventListener(e,()=>nitro=false));
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')steer=-1;if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')steer=1;if(e.key===' '){nitro=true}});addEventListener('keyup',e=>{if(['ArrowLeft','ArrowRight','a','d','A','D'].includes(e.key))steer=0;if(e.key===' ')nitro=false});
