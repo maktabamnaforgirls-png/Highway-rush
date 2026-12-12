@@ -22,7 +22,16 @@ button:disabled{opacity:.4}
 #nitro{position:fixed;z-index:4;bottom:25px;left:50%;transform:translateX(-50%);background:#087fd9;color:white;border:1px solid #bce7ff77}
 #hint{position:fixed;z-index:3;bottom:9px;left:0;right:0;text-align:center;color:#fff;text-shadow:0 2px 5px #000;font-size:12px;pointer-events:none}
 @media(pointer:coarse){#touch{display:flex}#hint{bottom:100px}}
-</style>
+@media screen and (orientation:landscape) and (max-height:600px){
+ #hud{top:6px;left:10px;right:10px}
+ .pill{padding:6px 10px;font-size:12px}
+ #touch{bottom:12px;padding:0 18px}
+ #touch button{width:65px;height:58px;font-size:24px}
+ #nitro{left:auto;right:20px;bottom:85px;transform:none}
+ #hint{bottom:5px;font-size:10px}
+ #menu .panel{max-height:94vh;padding:12px}
+ #menu h1{font-size:25px}
+}</style>
 </head>
 <body>
 <div id="game"></div>
