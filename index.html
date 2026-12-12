@@ -51,8 +51,10 @@ button:disabled{opacity:.4}
 <div id="touch"><button id="left">◀</button><button id="right">▶</button></div>
 <button id="nitro">⚡ NITRO</button>
 <div id="hint">3D HIGHWAY • DODGE TRAFFIC • EARN CASH</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.150.1/three.min.js"></script>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.150.1/three.min.js"></script>
+ <script>
 (()=>{
+
 const $=id=>document.getElementById(id);
 if(!window.THREE){$('home').innerHTML='<h1>3D engine did not load</h1><p>Please check your internet connection and refresh the page.</p>';return;}
 const THREE=window.THREE, host=$('game');
