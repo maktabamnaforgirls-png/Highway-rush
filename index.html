@@ -92,6 +92,59 @@ function tree(x,z,scale=1){
 const trees=[];for(let z=15;z>-280;z-=18){trees.push(tree(-10-(Math.random()*4),z,.8+Math.random()*.5));trees.push(tree(10+Math.random()*4,z,.8+Math.random()*.5))}
 const mountainMat=mat(0x668a87);
 for(let i=0;i<18;i++){let m=new THREE.Mesh(new THREE.ConeGeometry(9+Math.random()*8,15+Math.random()*18,5),mountainMat);m.position.set((i%2?1:-1)*(22+Math.random()*24),5,-90-i*12);scene.add(m)}
+ 
+// DUBAI CITY SKYLINE
+const dubaiBuildings = [];
+const buildingMats = [
+  mat(0x7899b5,0.25,0.65),
+  mat(0x9eb8c9,0.3,0.5),
+  mat(0x536f91,0.2,0.7),
+  mat(0xc0cbd2,0.35,0.4)
+];
+
+const windowMat = new THREE.MeshStandardMaterial({
+  color:0xffd98a,
+  emissive:0xffa52b,
+  emissiveIntensity:0.7
+});
+
+for(let side of [-1,1]){
+  for(let i=0;i<24;i++){
+    let z=-18-i*11;
+    let x=side*(15+Math.random()*19);
+    let w=5+Math.random()*5;
+    let h=12+Math.random()*35;
+    let d=7+Math.random()*6;
+
+    let building=new THREE.Mesh(
+      new THREE.BoxGeometry(w,h,d),
+      buildingMats[Math.floor(Math.random()*buildingMats.length)]
+    );
+
+    building.position.set(x,h/2-0.2,z);
+    building.castShadow=true;
+    building.receiveShadow=true;
+    scene.add(building);
+    dubaiBuildings.push(building);
+
+    // Glowing building windows
+    for(let row=0;row<Math.floor(h/3);row++){
+      for(let col=0;col<2;col++){
+        let win=new THREE.Mesh(
+          new THREE.BoxGeometry(0.65,0.8,0.08),
+          windowMat
+        );
+        win.position.set(
+          x-w/2+1.3+col*1.5,
+          1.5+row*2.5,
+          z+d/2+0.06
+        );
+        scene.add(win);
+      }
+    }
+  }
+}
+
 function makeCar(color,player=false,style='sport'){
  const g=new THREE.Group(),bodyMat=mat(color,.3,.55),glass=mat(0x152b3b,.18,.25),black=mat(0x101216,.85),rubber=mat(0x090b0e),chrome=mat(0xb8c4cc,.22,.8),lamp= new THREE.MeshStandardMaterial({color:0xfff1bd,emissive:0xffc85c,emissiveIntensity:1.2}),tail=new THREE.MeshStandardMaterial({color:0xff241b,emissive:0xb90000,emissiveIntensity:1});
  let body=new THREE.Mesh(new THREE.BoxGeometry(1.8,.62,3.7),bodyMat);body.position.y=.72;body.castShadow=true;g.add(body);
