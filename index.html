@@ -56,7 +56,7 @@ button:disabled{opacity:.4}
   <div class="card">
     <h3>🏙️ Dubai City</h3>
     <p>Skyscrapers • Desert Highway</p>
-    <button onclick="alert(typeof window.selectMap)">PLAY — FREE</button>
+    <button onclick="window.selectMap('dubai')">PLAY — FREE</button>
   </div>
 
   <div class="card">
@@ -93,7 +93,7 @@ if(!window.THREE){$('home').innerHTML='<h1>3D engine did not load</h1><p>Please 
 const THREE=window.THREE, host=$('game');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x91c9e8);scene.fog=new THREE.Fog(0x91c9e8,65,230);
 const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,500);camera.position.set(0,6.2,12);camera.lookAt(0,1,-8);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.appendChild(renderer.domElement);
+const renderer=new THREE.WebGLRenderer({ ĥantialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xe7f6ff,0x61734b,2.0));
 const sun=new THREE.DirectionalLight(0xfff1d5,3.0);sun.position.set(-8,18,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-28;sun.shadow.camera.right=28;sun.shadow.camera.top=35;sun.shadow.camera.bottom=-35;scene.add(sun);
 const mat=(color,rough=.7,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
@@ -253,7 +253,7 @@ function selectMap(id){
   selectedMap=id;
 $('maps').style.display='none';
 $('menu').style.display='none';
-startGame();⁷
+startGame();
 }
 
 window.selectMap=selectMap;
@@ -276,7 +276,7 @@ function renderGarage(){
  $('swatches').innerHTML=swatches.map(c=>`<button class="swatch" data-color="${c}" style="background:${c}"></button>`).join('');$('swatches').querySelectorAll('button').forEach(b=>b.onclick=()=>{paint=b.dataset.color;save();setCar()});
  document.querySelectorAll('.design').forEach(b=>b.onclick=()=>{design=b.dataset.design;save();setCar()});
 }
-$('start').onclick=()=>{alert('START BUTTON WORKS');showMaps();};⁷$('openGarage').onclick=showGarage;$('back').onclick=()=>{$('garage').style.display='none';$('home').style.display='block';$('menu').style.display='flex'};
+$('start').onclick=showMaps;⁷$('openGarage').onclick=showGarage;$('back').onclick=()=>{$('garage').style.display='none';$('home').style.display='block';$('menu').style.display='flex'};
 $('left').onpointerdown=()=>steer=-1;$('right').onpointerdown=()=>steer=1;['pointerup','pointercancel','pointerleave'].forEach(e=>{$('left').addEventListener(e,()=>steer=0);$('right').addEventListener(e,()=>steer=0)});
 $('nitro').onpointerdown=()=>nitro=true;['pointerup','pointercancel','pointerleave'].forEach(e=>$('nitro').addEventListener(e,()=>nitro=false));
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')steer=-1;if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')steer=1;if(e.key===' '){nitro=true}});addEventListener('keyup',e=>{if(['ArrowLeft','ArrowRight','a','d','A','D'].includes(e.key))steer=0;if(e.key===' ')nitro=false});
