@@ -112,6 +112,7 @@ function tree(x,z,scale=1){
  let g=new THREE.Group();let t=new THREE.Mesh(new THREE.CylinderGeometry(.13*scale,.2*scale,1.5*scale,7),trunkMat);t.position.y=.75*scale;t.castShadow=true;g.add(t);
  for(let i=0;i<3;i++){let f=new THREE.Mesh(new THREE.ConeGeometry((1.05-i*.18)*scale,1.8*scale,7),leafMat);f.position.y=(1.8+i*.65)*scale;f.castShadow=true;g.add(f)}
  g.position.set(x,0,z);scene.add(g);return g;
+}8
 }
 const trees=[];for(let z=15;z>-280;z-=18){trees.push(tree(-10-(..random()*4),z,.8+Math.random()*.5));trees.push(tree(10+Math.random()*4,z,.8+Math.random()*.5))}
 const mountainMat=mat(0x668a87);
